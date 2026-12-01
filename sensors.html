@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotorGuard | Sensors</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">M</div>
+            <div>
+                <h2>MotorGuard</h2>
+                <small>SMART MONITORING</small>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+       <nav>
+    <a href="/index.html">Dashboard</a>
+    <a href="/sensors.html">Sensor Data</a>
+    <a href="/analytics.html">Analytics</a>
+    <a href="/alerts.html">Alerts</a>
+</nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Sensor Monitoring</h1>
+                <p>Individual sensor readings and status</p>
+            </div>
+            <span class="live-tag">● LIVE</span>
+        </header>
+
+        <section class="sensor-grid">
+
+            <div class="sensor-card">
+                <span>Vibration Sensor</span>
+                <h2 id="vibration">--</h2>
+                <small>MMA845x · m/s²</small>
+            </div>
+
+            <div class="sensor-card">
+                <span>Current Sensor</span>
+                <h2 id="current">--</h2>
+                <small>INA219 · Ampere</small>
+            </div>
+
+            <div class="sensor-card">
+                <span>Temperature Sensor</span>
+                <h2 id="temperature">--</h2>
+                <small>DS18B20 · °C</small>
+            </div>
+
+            <div class="sensor-card">
+                <span>Sound Sensor</span>
+                <h2 id="sound">--</h2>
+                <small>INMP441 · Relative level</small>
+            </div>
+
+            <div class="sensor-card">
+                <span>RPM Sensor</span>
+                <h2 id="rpm">--</h2>
+                <small>IR Sensor · RPM</small>
+            </div>
+
+        </section>
+
+        <section class="chart-panel">
+            <h2>Sensor Connection</h2>
+            <div id="sensorConnection">
+                Waiting for sensor data...
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="sensors.js"></script>
+</body>
+</html>

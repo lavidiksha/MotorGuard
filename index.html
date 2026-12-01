@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotorGuard | Motor Monitoring</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">M</div>
+            <div>
+                <h2>MotorGuard</h2>
+                <small>SMART MONITORING</small>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+    <a class="active" href="/index.html">Dashboard</a>
+    <a href="/sensors.html">Sensor Data</a>
+    <a href="/analytics.html">Analytics</a>
+    <a href="/alerts.html">Alerts</a>
+</nav>
+
+        <div class="sidebar-bottom">
+            <span class="online-dot"></span>
+            System Online
+        </div>
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <h1>Motor Health Dashboard</h1>
+                <p>Real-time industrial motor monitoring</p>
+            </div>
+
+            <div class="top-right">
+                <span class="live-tag">● LIVE</span>
+                <div class="profile">MG</div>
+            </div>
+        </header>
+
+
+        <!-- Motor Status -->
+        <section class="status-panel">
+            <div>
+                <p class="eyebrow">MOTOR STATUS</p>
+                <h2 id="motorStatus">NORMAL</h2>
+                <p id="statusMessage">Motor is operating normally</p>
+            </div>
+
+            <div class="motor-graphic">
+                <div class="motor-circle">⚙</div>
+            </div>
+        </section>
+
+
+        <!-- Sensor Cards -->
+        <section id="sensors">
+            <div class="section-heading">
+                <div>
+                    <h2>Sensor Overview</h2>
+                    <p>Live readings from five monitoring signals</p>
+                </div>
+                <span class="demo-label">DEMO DATA</span>
+            </div>
+
+            <div class="sensor-grid">
+
+                <div class="sensor-card">
+                    <span>〰 Vibration</span>
+                    <h2><span id="vibration">--</span></h2>
+                    <small>m/s²</small>
+                </div>
+
+                <div class="sensor-card">
+                    <span>ϟ Current</span>
+                    <h2><span id="current">--</span></h2>
+                    <small>Ampere</small>
+                </div>
+
+                <div class="sensor-card">
+                    <span>♨ Temperature</span>
+                    <h2><span id="temperature">--</span></h2>
+                    <small>°C</small>
+                </div>
+
+                <div class="sensor-card">
+                    <span>◖ Sound</span>
+                    <h2><span id="sound">--</span></h2>
+                    <small>Relative level</small>
+                </div>
+
+                <div class="sensor-card">
+                    <span>⟳ RPM</span>
+                    <h2><span id="rpm">--</span></h2>
+                    <small>Revolutions/min</small>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Graph -->
+        <section class="chart-panel" id="analytics">
+            <div class="section-heading">
+                <div>
+                    <h2>Motor Performance</h2>
+                    <p>Live temperature trend</p>
+                </div>
+                <span class="chart-unit">Temperature °C</span>
+            </div>
+
+            <canvas id="motorChart"></canvas>
+        </section>
+
+
+        <!-- Alerts -->
+        <section class="alerts-panel" id="alerts">
+            <div class="section-heading">
+                <div>
+                    <h2>System Alerts</h2>
+                    <p>Latest motor condition updates</p>
+                </div>
+            </div>
+
+            <div id="alertList" class="alert-list">
+                <p class="empty-alert">Waiting for system updates...</p>
+            </div>
+        </section>
+
+        <footer>
+            MotorGuard © 2026 | Intelligent Motor Health Monitoring
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

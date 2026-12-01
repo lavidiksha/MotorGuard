@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotorGuard | Analytics</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>⚙ MotorGuard</h2>
+        </div>
+
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="sensors.html">Sensor Data</a>
+            <a href="analytics.html" class="active">Analytics</a>
+            <a href="alerts.html">Alerts</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Motor Health Monitoring System</p>
+        </div>
+    </aside>
+
+
+    <!-- Main Analytics Screen -->
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>Motor Analytics</h1>
+                <p>Performance insights and sensor analysis</p>
+            </div>
+
+            <div class="live-status">
+                🟢 Live Monitoring
+            </div>
+        </div>
+
+
+        <!-- Average Cards -->
+        <section class="sensor-grid">
+
+            <div class="sensor-card">
+                <h3>Average Temperature</h3>
+                <h2 id="avgTemperature">-- °C</h2>
+                <p>Motor temperature</p>
+            </div>
+
+            <div class="sensor-card">
+                <h3>Average Vibration</h3>
+                <h2 id="avgVibration">--</h2>
+                <p>Vibration level</p>
+            </div>
+
+            <div class="sensor-card">
+                <h3>Average Current</h3>
+                <h2 id="avgCurrent">-- A</h2>
+                <p>Motor current</p>
+            </div>
+
+            <div class="sensor-card">
+                <h3>Average RPM</h3>
+                <h2 id="avgRPM">--</h2>
+                <p>Motor speed</p>
+            </div>
+
+        </section>
+
+
+        <!-- Temperature Chart -->
+        <section class="chart-panel">
+            <div class="section-heading">
+                <h2>Temperature Analysis</h2>
+                <span>Live readings</span>
+            </div>
+
+            <canvas id="temperatureChart"></canvas>
+        </section>
+
+
+        <!-- Vibration Chart -->
+        <section class="chart-panel">
+            <div class="section-heading">
+                <h2>Vibration Analysis</h2>
+                <span>Live readings</span>
+            </div>
+
+            <canvas id="vibrationChart"></canvas>
+        </section>
+
+
+        <!-- Current and RPM Charts -->
+        <section class="chart-panel">
+            <div class="section-heading">
+                <h2>Current Analysis</h2>
+            </div>
+
+            <canvas id="currentChart"></canvas>
+        </section>
+
+        <section class="chart-panel">
+            <div class="section-heading">
+                <h2>RPM Analysis</h2>
+            </div>
+
+            <canvas id="rpmChart"></canvas>
+        </section>
+
+    </main>
+</div>
+
+<script src="analytics.js"></script>
+
+</body>
+</html>

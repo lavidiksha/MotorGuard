@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotorGuard | Alerts</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">M</div>
+            <div>
+                <h2>MotorGuard</h2>
+                <small>SMART MONITORING</small>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+        <nav>
+            <a href="index.html">▦ Dashboard</a>
+            <a href="sensors.html">◉ Sensor Data</a>
+            <a href="analytics.html">▥ Analytics</a>
+            <a class="active" href="alerts.html">⚠ Alerts</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Motor Alerts</h1>
+                <p>Motor health events and warnings</p>
+            </div>
+            <span class="live-tag">● MONITORING</span>
+        </header>
+
+        <section class="sensor-grid">
+
+            <div class="sensor-card">
+                <span>Normal Events</span>
+                <h2 id="normalCount">0</h2>
+            </div>
+
+            <div class="sensor-card">
+                <span>Suspicious Events</span>
+                <h2 id="warningCount">0</h2>
+            </div>
+
+            <div class="sensor-card">
+                <span>Critical Events</span>
+                <h2 id="criticalCount">0</h2>
+            </div>
+
+        </section>
+
+        <section class="alerts-panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Alert History</h2>
+                    <p>Latest motor condition events</p>
+                </div>
+            </div>
+
+            <div id="alertHistory" class="alert-list">
+                <p class="empty-alert">
+                    No alerts recorded yet.
+                </p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="alerts.js"></script>
+</body>
+</html>
